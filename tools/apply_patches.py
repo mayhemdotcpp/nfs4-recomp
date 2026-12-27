@@ -51,6 +51,10 @@ def main():
     log.append(edit(lines, 0x800C6970, "(int)c.V0 < 320 ?",
                     "(int)c.V0 < (RecompOne.Runtime.Pgxp.Pgxp.Enabled ? 1344 : 320) ?", 4))
     
+    # rumble timer (Force_Vbl): advance once per vblank
+    log.append(edit(lines, 0x800CB6F8, "var mem = (PSMemory)m;",
+                    "var mem = (PSMemory)m; if (!Nfs4Port.Patches.RumblePatch.NewVBlank()) return;", 1))
+
     GEN.write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(log))
 
